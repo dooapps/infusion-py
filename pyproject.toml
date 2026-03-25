@@ -1,0 +1,53 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "infusion-py"
+version = "0.1.0"
+description = "Python SDK for the Infusion cryptographic protocol — Ed25519 signing, AEAD encryption, BIP-39 key derivation, and Tisane-Relay event emission"
+authors = [{ name = "FinbBerLink", email = "dev@finbberlink.com" }]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["infusion", "cryptography", "ed25519", "blake3", "tisane", "relay"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Rust",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "maturin>=1.7",
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "anyio[trio]>=4",
+    "respx>=0.21",
+]
+
+[project.urls]
+Homepage = "https://github.com/FinbBerLink/infusion-py"
+Repository = "https://github.com/FinbBerLink/infusion-py"
+Issues = "https://github.com/FinbBerLink/infusion-py/issues"
+
+[tool.maturin]
+python-source = "python"
+module-name = "infusion._infusion"
+features = ["pyo3/extension-module"]
+strip = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
